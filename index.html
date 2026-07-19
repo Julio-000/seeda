@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEEDA | Tienda Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- CONTENIDO DE LA TIENDA (Visible desde el inicio) -->
+    <div id="contenidoTienda">
+        <!-- Barra de Anuncios -->
+        <div class="announcement-bar">
+            <span>✨ Envíos gratis a nivel nacional por compras mayores a $50 ✨</span>
+        </div>
+
+        <!-- Barra de Navegación Principal -->
+        <header>
+            <div class="nav-container container">
+                <div class="logo-container">
+                    <img src="logo.png" alt="SEEDA Logo" class="main-logo-img">
+                </div>
+                <div class="tasa-control">
+                    <label for="tasaCambio">Tasa Ref / VES:</label>
+                    <input type="number" id="tasaCambio" value="45.50" step="0.01" oninput="actualizarPreciosPorTasa()">
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal -->
+        <main class="main-layout container">
+            <section class="shop-section">
+                <div class="filter-bar">
+                    <button class="btn-filter active" onclick="filtrarCategoria('Todos', this)">Todos los productos</button>
+                    <button class="btn-filter" onclick="filtrarCategoria('Hombre', this)">Colección Hombre</button>
+                    <button class="btn-filter" onclick="filtrarCategoria('Mujer', this)">Colección Mujer</button>
+                </div>
+                <div id="catalogo" class="product-grid"></div>
+            </section>
+
+            <aside class="cart-sidebar">
+                <h2>Bolsa de Compra</h2>
+                <div id="itemsCarrito" class="cart-items-container">
+                    <p class="empty-cart-msg">Tu bolsa está vacía.</p>
+                </div>
+                <div class="cart-totals">
+                    <div class="total-row"><span>Total USD:</span><span id="totalUSD">$0.00</span></div>
+                    <div class="total-row"><span>Total VES:</span><span id="totalVES">Bs. 0.00</span></div>
+                </div>
+                <button class="btn-checkout" onclick="abrirCheckout()">Proceder al Pago</button>
+            </aside>
+        </main>
+    </div>
+
+    <!-- MODAL DE CHECKOUT / DATOS DE FACTURACIÓN (Aparece solo al comprar) -->
+    <div id="modalCheckout" class="modal-backdrop">
+        <div class="checkout-card">
+            <button class="close-modal" onclick="cerrarCheckout()">&times;</button>
+            <h3>Datos de Facturación y Pago</h3>
+            <p class="checkout-subtitle">Por favor ingresa tus datos para procesar la compra e imprimir tu comprobante.</p>
+            
+            <form id="formCheckout" onsubmit="procesarCompra(event)">
+                <div class="input-group">
+                    <label for="billNombre">Nombre y Apellido</label>
+                    <input type="text" id="billNombre" placeholder="Ej. Julio Angarita" required>
+                </div>
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="billCedula">Cédula de Identidad</label>
+                        <input type="text" id="billCedula" placeholder="Ej. V-25.123.456" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="billTelefono">Número de Teléfono</label>
+                        <input type="tel" id="billTelefono" placeholder="Ej. 0414-1234567" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="billDireccion">Dirección de Entrega</label>
+                    <input type="text" id="billDireccion" placeholder="Ej. Av. Principal, Res. Las Flores, Apto 4B" required>
+                </div>
+
+                <!-- Selección Metodo de Pago -->
+                <div class="input-group">
+                    <label for="billPago">Método de Pago Preferido</label>
+                    <select id="billPago" required>
+                        <option value="Pago Móvil" selected>Pago Móvil (Bolívares)</option>
+                        <option value="Zelle">Zelle (Dólares)</option>
+                        <option value="Efectivo">Efectivo / Divisas</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-confirm-order">Confirmar y Generar Factura 🧾</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalle de Prenda -->
+    <div id="modalProducto" class="modal-backdrop">
+        <div class="modal-card">
+            <button class="close-modal" onclick="cerrarModal()">&times;</button>
+            <div class="modal-grid" id="modalContenido"></div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Factura Impresa -->
+    <div id="seccionFactura" class="invoice-print-view"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
